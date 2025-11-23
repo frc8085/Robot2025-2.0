@@ -379,12 +379,16 @@ public class DriveSubsystem extends SubsystemBase {
     double dElevatorSpeed = DriveConstants.kMaxSpeedMetersPerSecond
         - DriveConstants.kMinSpeedMetersPerSecondMaxElevatorHeight;
 
-    // Convert the commanded speeds into the correct units(angle) for the drivetrain
-    double joystickAngle = Math.atan2(ySpeed, xSpeed);
+    // // Convert the commanded speeds into the correct units(angle) for the
+    // drivetrain
+    // double joystickAngle = Math.atan2(ySpeed, xSpeed);
 
     // allows trigger to apply speed and converts an angle into x and y speeds.
-    double vy = speed * Math.sin(joystickAngle);
-    double vx = speed * Math.cos(joystickAngle);
+    // double vy = speed * Math.sin(joystickAngle);
+    // double vx = speed * Math.cos(joystickAngle);
+
+    double vy = ySpeed;
+    double vx = xSpeed;
 
     double maxDrivableSpeed = DriveState.elevatorMultiplier * dElevatorSpeed
         + DriveConstants.kMinSpeedMetersPerSecondMaxElevatorHeight;
