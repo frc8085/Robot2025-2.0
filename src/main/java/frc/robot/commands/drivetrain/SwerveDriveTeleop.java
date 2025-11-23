@@ -22,8 +22,10 @@ public class SwerveDriveTeleop extends Command {
 
     @Override
     public void execute() {
-        double speedVal = MathUtil.applyDeadband(Math.pow(Controllers.driverController.getRightTriggerAxis(), 2), 0);
+        // double speedVal = MathUtil.applyDeadband(Math.pow(Controllers.driverController.getRightTriggerAxis(), 2), 0);
 
+        double speedVal = 1;
+        
         double invert = this.driveSubsystem.invertForAlliance();
 
         double leftX = MathUtil.applyDeadband(-Controllers.driverController.getLeftX() * invert,
